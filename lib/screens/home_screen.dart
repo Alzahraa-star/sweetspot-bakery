@@ -45,6 +45,17 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  IconData getCategoryIcon(String name) {
+    final lowerName = name.toLowerCase();
+
+    if (lowerName.contains('cake')) return Icons.cake;
+    if (lowerName.contains('cupcake')) return Icons.cake_outlined;
+    if (lowerName.contains('cookie')) return Icons.cookie_outlined;
+    if (lowerName.contains('pastr')) return Icons.bakery_dining;
+
+    return Icons.bakery_dining;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -106,16 +117,27 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              _category('Cakes', Icons.cake),
-              _category('Cupcakes', Icons.cake_outlined),
-              _category('Cookies', Icons.cookie_outlined),
-              _category('Pastries', Icons.bakery_dining),
-            ],
+
+          AnimatedBuilder(
+            animation: ProductService.instance,
+            builder: (context, child) {
+              final products = ProductService.instance.products;
+
+              return Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: products.map((product) {
+                  final name = product['name']?.toString() ?? 'Product';
+
+                  return _category(
+                    name,
+                    getCategoryIcon(name),
+                  );
+                }).toList(),
+              );
+            },
           ),
+
           const SizedBox(height: 28),
           const Text(
             'Popular Treats',
@@ -225,16 +247,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Expanded(
                             child: ClipRRect(
-                              borderRadius:
-                              const BorderRadius.vertical(
+                              borderRadius: const BorderRadius.vertical(
                                 top: Radius.circular(18),
                               ),
                               child: Image.network(
                                 product['image'],
                                 width: double.infinity,
                                 fit: BoxFit.cover,
-                                errorBuilder:
-                                    (context, error, stackTrace) {
+                                errorBuilder: (context, error, stackTrace) {
                                   return const Center(
                                     child: Icon(
                                       Icons.cake,
@@ -249,8 +269,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Padding(
                             padding: const EdgeInsets.all(12),
                             child: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   product['name'],
