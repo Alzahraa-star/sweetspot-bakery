@@ -1,17 +1,22 @@
-# sweetspot_bakery
+# SweetSpot Bakery
 
-A new Flutter project.
+SweetSpot Bakery is a mobile application developed using Flutter and Dart. It allows customers to browse bakery products, add items to their shopping cart, and place orders.
 
-## Getting Started
+## Main Features
+- User registration and login.
+- Browse bakery products.
+- View product details.
+- Add products to the shopping cart.
+- Place customer orders.
+- Admin dashboard to manage products and orders.
+- Add, edit, and delete products.
+- View and update order statuses.
 
-This project is a starting point for a Flutter application.
+## Technologies Used
+- Flutter and Dart
+- Firebase Authentication
+- Cloud Firestore
+- Android Studio
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Project Repository
+This repository contains the source code for the SweetSpot Bakery mobile application.
